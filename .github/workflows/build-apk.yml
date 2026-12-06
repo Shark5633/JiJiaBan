@@ -34,7 +34,7 @@ jobs:
 
       - name: 整理产物
         env:
-          APK_NAME: 记加班1.1.apk
+          APK_NAME: jijiaban-1.1.apk
         run: |
           mkdir -p out
           cp app/build/outputs/apk/debug/app-debug.apk "out/$APK_NAME"
@@ -44,9 +44,9 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: apk-latest
-          name: 记加班 APK（自动构建）
+          name: 记加班1.1
           body: |
-            手机直接下载安装：`记加班1.1.apk`
+            手机直接下载安装：`jijiaban-1.1.apk`（即记加班 1.1）
 
             - 版本：1.1（versionCode 2）
             - 签名：debug 签名（与本地 release 签名包不能互相覆盖，安装前请先卸载旧版本）
@@ -57,7 +57,7 @@ jobs:
       - name: 清理旧附件并上传 APK
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          APK_NAME: 记加班1.1.apk
+          APK_NAME: jijiaban-1.1.apk
         run: |
           gh release view apk-latest --repo "$GITHUB_REPOSITORY" --json assets -q '.assets[].name' | while read -r name; do
             [ -z "$name" ] && continue
