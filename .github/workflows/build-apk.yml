@@ -1,0 +1,53 @@
+name: Build APK
+
+on:
+  push:
+    branches: [ main ]
+    paths-ignore:
+      - '**.md'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: 构建并发布 APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: 拉取代码
+        uses: actions/checkout@v4
+
+      - name: 安装 JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: 准备 Gradle 8.13
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+
+      - name: 构建 debug APK
+        run: gradle :app:assembleDebug --no-daemon --console=plain --stacktrace
+
+      - name: 整理产物
+        run: |
+          mkdir -p out
+          cp app/build/outputs/apk/debug/app-debug.apk "out/JiaBanJi-1.1-debug.apk"
+          ls -lh out
+
+      - name: 发布到 Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-latest
+          name: 记加班 APK（自动构建）
+          body: |
+            由 GitHub Actions 在每次 main 分支更新后自动构建。
+
+            - 版本：1.1（versionCode 2）
+            - 签名：debug 签名（与本地 release 签名包不能互相覆盖，安装前请先卸载旧版本）
+            - 数据：全部保存在手机本地 Room 数据库，卸载会一并清除，请先用「导出 CSV」备份
+          files: out/JiaBanJi-1.1-debug.apk
+          prerelease: true
