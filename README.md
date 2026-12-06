@@ -2,21 +2,21 @@
 
 > 一个只存本机的 Android 加班记录本：日历记账 + 统计看板，极简卡片、毛玻璃拟态，不联网、不上传。
 
-[![下载 APK](https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-APK%20v1.1-5B6CF9?style=for-the-badge&logo=android&logoColor=white)](https://github.com/Shark5633/JiJiaBan/releases/download/apk-latest/JiaBanJi-1.1-debug.apk)
+[![下载 APK](https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-APK%20v1.1-5B6CF9?style=for-the-badge&logo=android&logoColor=white)](https://github.com/Shark5633/JiJiaBan/releases/download/apk-latest/%E8%AE%B0%E5%8A%A0%E7%8F%AD1.1.apk)
 
 ## 下载安装
 
 手机上直接点这里：
 
-### ⬇️ [JiaBanJi-1.1-debug.apk](https://github.com/Shark5633/JiJiaBan/releases/download/apk-latest/JiaBanJi-1.1-debug.apk)
+### ⬇️ [记加班1.1.apk](https://github.com/Shark5633/JiJiaBan/releases/download/apk-latest/%E8%AE%B0%E5%8A%A0%E7%8F%AD1.1.apk)
 
 | 方式 | 链接 |
 | --- | --- |
-| 直接下载 APK（推荐） | [JiaBanJi-1.1-debug.apk](https://github.com/Shark5633/JiJiaBan/releases/download/apk-latest/JiaBanJi-1.1-debug.apk) |
+| 直接下载 APK（推荐） | [记加班1.1.apk](https://github.com/Shark5633/JiJiaBan/releases/download/apk-latest/%E8%AE%B0%E5%8A%A0%E7%8F%AD1.1.apk) |
 | 看所有版本 / 历史包 | [Releases](https://github.com/Shark5633/JiJiaBan/releases) |
 | 自己编译 | 克隆仓库，Android Studio 打开（见「构建与运行」） |
 
-APK 由 GitHub Actions 在每次 main 分支更新后自动编译（JDK 17 + Gradle 8.13），版本 1.1 / versionCode 2，约 9.9 MB，**debug 签名**，可直接安装。
+APK 由 GitHub Actions 在每次 main 分支更新后自动编译（JDK 17 + Gradle 8.13），文件名 **记加班1.1.apk**，版本 1.1 / versionCode 2，约 9.9 MB，**debug 签名**，可直接安装。
 
 - 与本地自签的 release 包签名不同，两者不能互相覆盖；换包前请先卸载旧版。
 - 卸载会清除本地数据，换包前请先在「统计 → 数据备份」里导出 CSV。
@@ -110,7 +110,7 @@ adb install -r app\build\outputs\apk\debug\app-debug.apk
 
 ## 自动构建
 
-`.github/workflows/build-apk.yml`：推送到 `main` 或手动触发时，用 JDK 17 + Gradle 8.13 编译 debug APK，并发布到固定标签 `apk-latest` 的 Release（正式版，会占用 Latest），供随时下载。
+`.github/workflows/build-apk.yml`：推送到 `main` 或手动触发时，用 JDK 17 + Gradle 8.13 编译 debug APK，重命名为 `记加班1.1.apk`，清理旧附件后发布到固定标签 `apk-latest` 的 Release（正式版，会占用 Latest），供随时下载。
 
 ## 签名
 
