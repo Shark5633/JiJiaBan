@@ -44,10 +44,11 @@ jobs:
           tag_name: apk-latest
           name: 记加班 APK（自动构建）
           body: |
-            由 GitHub Actions 在每次 main 分支更新后自动构建。
+            手机直接下载安装：`JiaBanJi-1.1-debug.apk`
 
             - 版本：1.1（versionCode 2）
             - 签名：debug 签名（与本地 release 签名包不能互相覆盖，安装前请先卸载旧版本）
             - 数据：全部保存在手机本地 Room 数据库，卸载会一并清除，请先用「导出 CSV」备份
           files: out/JiaBanJi-1.1-debug.apk
-          prerelease: true
+          prerelease: false
+          make_latest: true
