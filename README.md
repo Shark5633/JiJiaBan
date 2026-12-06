@@ -6,10 +6,6 @@
 
 ## 下载安装
 
-手机上直接点这里：
-
-### ⬇️ [下载 记加班 1.1（jijiaban-1.1.apk）](https://github.com/Shark5633/JiJiaBan/releases/download/apk-latest/jijiaban-1.1.apk)
-
 | 方式 | 链接 |
 | --- | --- |
 | 直接下载 APK（推荐） | [jijiaban-1.1.apk](https://github.com/Shark5633/JiJiaBan/releases/download/apk-latest/jijiaban-1.1.apk) |
