@@ -2,8 +2,6 @@
 
 > 一个只存本机的 Android 加班记录本：日历记账 + 统计看板，极简卡片、毛玻璃拟态，不联网、不上传。版本 **1.1**（versionCode 2）。
 
-[![下载 APK](https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-APK%201.1-5B6CF9?style=for-the-badge&logo=android&logoColor=white)](https://github.com/Shark5633/JiJiaBan/releases/download/apk-latest/jijiaban-1.1.apk)
-
 ## 下载安装
 
 | 方式 | 链接 |
