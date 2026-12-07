@@ -1,5 +1,5 @@
 name: 使用反馈
- description: 说说你的班制场景和想要的功能，比一句“求改进”有用得多。
+description: 说说你的班制场景和想要的功能，比一句“求改进”有用得多。
 title: "[反馈] "
 body:
   - type: markdown
