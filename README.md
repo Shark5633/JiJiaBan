@@ -2,7 +2,6 @@
 
 > 一个只存本机的 Android 加班记录本：日历记账 + 统计看板，极简卡片、毛玻璃拟态，不联网、不上传。版本 **1.1**（versionCode 2）。
 
-
 ## 下载安装
 
 | 方式 | 链接 |
@@ -16,7 +15,19 @@ APK 由 GitHub Actions 在每次 main 分支更新后自动编译（JDK 17 + Gra
 - 与本地自签的 release 包签名不同，两者不能互相覆盖；换包前请先卸载旧版。
 - 卸载会清除本地数据，换包前请先在「统计 → 数据备份」里导出 CSV。
 
+## 界面预览
 
+<p align="center">
+  <img src="https://aka.doubaocdn.com/s/7l4p2WhUCV" width="235" alt="日历页" />
+  <img src="https://aka.doubaocdn.com/s/ocGHHWH0nX" width="235" alt="记录编辑层" />
+  <img src="https://aka.doubaocdn.com/s/4Nuh6c59Vb" width="235" alt="本月明细" />
+</p>
+
+<p align="center">
+  <img src="https://aka.doubaocdn.com/s/KUtAispDmm" width="235" alt="统计页" />
+</p>
+
+<p align="center"><sub>日历页 → 记录编辑层 → 本月明细 → 统计页（Android 14 / API 36 模拟器，1080×2400）</sub></p>
 
 ## 技术栈
 
@@ -39,7 +50,7 @@ APK 由 GitHub Actions 在每次 main 分支更新后自动编译（JDK 17 + Gra
 - **统计**：本月 / 本年切换，累计加班、上班工时合计、出勤天数、日均加班、最长单日，近 6 个月加班柱状趋势，六种班次的天数分布，以及休息 / 请假天数汇总。
 - **数据备份**：统计页底部「导出 CSV / 导入 CSV」，走系统文件选择器（SAF），不需要存储权限。
 - 月份左右翻页，非当月时顶部出现「回到本月」胶囊。
-
+- 全部数据落 `jijiaban.db`，冷启动、覆盖升级后均保留（1 → 2 版本带数据库迁移）。
 
 ## CSV 备份格式
 
@@ -109,6 +120,10 @@ adb install -r app\build\outputs\apk\debug\app-debug.apk
 
 `.github/workflows/build-apk.yml`：推送到 `main` 或手动触发时，用 JDK 17 + Gradle 8.13 编译 debug APK，重命名为 `jijiaban-1.1.apk`，清理旧附件后用 `gh release upload` 发布到固定标签 `apk-latest` 的 Release（正式版，会占用 Latest），供随时下载。
 
+## 反馈
+
+有想法请直接开 [Issue](https://github.com/Shark5633/JiJiaBan/issues/new/choose)，里面有现成表单：问你的班制、每天工时、现在记加班最烦的是什么。这比一句“求改进”有用得多，我按真实场景排优先级。
+
 ## 签名
 
 本地 release 包使用自建 keystore，口令与文件均不入库（`keystore.properties` 已 gitignore）。自行发布时：
@@ -132,7 +147,9 @@ keyPassword=你的口令
 - 统计口径：累计加班 = 所有记录的加班时长之和（休息日加班也算）；上班工时合计只累加上班班次；出勤天数 = 白 / 早 / 中 / 晚的天数。
 - 换机迁移：旧机「导出 CSV」→ 传到新机 → 新机「导入 CSV」。
 
+## 已知限制
 
+- 班次靠手选，未对接排班表 / 考勤系统自动导入。
 - 一天只能记一个班次；跨天连班需要拆成两天记。
 - 仅手机竖屏适配，未做平板 / 横屏布局。
 - debug 与 release 签名不同，二者不能互相覆盖安装。
