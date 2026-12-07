@@ -1,0 +1,64 @@
+name: 使用反馈
+ description: 说说你的班制场景和想要的功能，比一句“求改进”有用得多。
+title: "[反馈] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        谢谢试用「记加班」。不用写长文，下面几项答一下就能帮我判断下一步做什。
+
+        提交前请先确认：数据全部存在本机，卸载会清空，换包前先在「统计 → 数据备份」导出 CSV。
+
+  - type: input
+    id: shift
+    attributes:
+      label: 你的班制是怎样的？
+      placeholder: 例如：三班倒（早/中/晚），或长白班 + 周末轮值
+    validations:
+      required: true
+
+  - type: dropdown
+    id: hours
+    attributes:
+      label: 你们每天上班工时大概多少？
+      options:
+        - 8 小时
+        - 7.5 小时
+        - 10 小时
+        - 12 小时
+        - 不固定，按天变
+        - 其他（写在下面补充里）
+    validations:
+      required: true
+
+  - type: textarea
+    id: pain
+    attributes:
+      label: 现在记加班最烦的是什么？
+      description: 可以写你以前用什么工具、哪里不顺手、哪一步多余
+      placeholder: 例如：以前用 Excel，月底自己加总是算错，而且手机上填太麻烦
+    validations:
+      required: true
+
+  - type: textarea
+    id: want
+    attributes:
+      label: 最想要的一个功能
+      placeholder: 例如：按 1.5 / 2 倍自动算加班费；按班次自动带出不同上班工时
+    validations:
+      required: false
+
+  - type: input
+    id: device
+    attributes:
+      label: 手机型号和 Android 版本
+      placeholder: 例如：Redmi K60 / Android 14
+    validations:
+      required: false
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: 其他补充
+    validations:
+      required: false
