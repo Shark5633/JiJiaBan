@@ -10,11 +10,6 @@
 | 看所有版本 / 历史包 | [Releases](https://github.com/Shark5633/JiJiaBan/releases) |
 | 自己编译 | 克隆仓库，Android Studio 打开（见「构建与运行」） |
 
-APK 由 GitHub Actions 在每次 main 分支更新后自动编译（JDK 17 + Gradle 8.13），文件名 **jijiaban-1.1.apk**（记加班 1.1），版本 1.1 / versionCode 2，约 9.3 MB，**debug 签名**，可直接安装。
-
-- 与本地自签的 release 包签名不同，两者不能互相覆盖；换包前请先卸载旧版。
-- 卸载会清除本地数据，换包前请先在「统计 → 数据备份」里导出 CSV。
-
 ## 界面预览
 
 <p align="center">
